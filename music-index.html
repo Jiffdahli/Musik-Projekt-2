@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./Musik-Projekt-2/music-css/music-home-style.css" />
+        <link rel="stylesheet" href="./Musik-Projekt-2/music-css/music-light-theme.css" />
+        <link rel="stylesheet" href="./Musik-Projekt-2/music-css/music-dark-theme.css" />
+        <script src="./Musik-Projekt-2/music-js/music-storage.js" type="module" defer></script>
+        <script src="./Musik-Projekt-2/music-js/music-auth.js" type="module" defer></script>
+        <script src="./Musik-Projekt-2/music-js/music-languages.js" type="module" defer></script>
+    <script src="./Musik-Projekt-2/music-js/music-nav.js" type="module" defer></script>
+    <script src="./Musik-Projekt-2/music-js/music-main.js" type="module" defer></script>
+        <title>Musik-Projekt</title>
+    </head>
+    <body>
+        <header>
+            <h1 class="logo">God Is a DJ</h1>
+            <div class="header-bar">
+                <nav class="main-nav">
+                    <ul class="left-nav">
+                        <li><a href="#about" data-i18n="nav.about">About Me</a></li>
+                    </ul>
+                    <ul class="center-nav">
+                        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#login" data-i18n="nav.login">Login</a></li>
+                    </ul>
+                </nav>
+                <div class="settings-container">
+                    <button class="settings-button" data-i18n="settings.button">Settings</button>
+                    <div class="settings-dropdown">
+                        <div class="language-switcher">
+                            <label for="language-select" data-i18n="settings.language">Language</label>
+                            <select name="languages" id="language-select">
+                                <option value="de">🇩🇪 Deutsch</option>
+                                <option value="en">🇬🇧 English</option>
+                                <option value="es">🇪🇸 Español</option>
+                            </select>
+                        </div>
+                        <div class="theme-switcher">
+                            <label for="theme-select" data-i18n="settings.theme">Styles</label>
+                            <select name="themes" id="theme-select">
+                                <option value="light" data-i18n="theme.light">Light</option>
+                                <option value="dark" data-i18n="theme.dark">Dark</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <aside class="left">
+                <div class="ChillOut genre-section">
+                    <h2>Moods</h2>
+                    <ul class="genre-list">
+                        <li>
+                            <label>
+                                <a href="./Musik-Projekt/music-assets/moods/chillout/">Chill Out</a>
+                                <input type="checkbox" name="chillout" />
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <a href="./Musik-Projekt/music-assets/moods/classic/">Classic</a>
+                                <input type="checkbox" name="classic" />
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+            <aside class="right">
+                <div id="content" class="content-area"></div>
+            </aside>
+        </main>
+
+        <footer class="app-footer">
+            <!-- Left: My website rating (interactive for logged-in users) -->
+            <div id="footer-my-rating" class="footer_block footer_myRating" hidden>
+                <div class="footer_label" data-i18n="footer.myRating">Meine Bewertung</div>
+                <div class="footer_rating card_rating" id="site-my-rating" role="slider" aria-label="Meine Bewertung" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" tabindex="0">
+                    <div class="stars" aria-hidden="true">
+                        <div class="stars_base">★★★★★</div>
+                        <div class="stars_fill" style="width:0%">★★★★★</div>
+                    </div>
+                </div>
+                <div class="rating_notice" id="site-my-rating-notice" aria-live="polite"></div>
+            </div>
+
+            <!-- Middle: Website rating (average, only admin can modify) -->
+            <div id="footer-website-rating" class="footer_block footer_siteRating">
+                <div class="footer_label" data-i18n="footer.siteRating">Bewertung der Webseite</div>
+                <div class="footer_rating card_rating" id="site-global-rating" role="slider" aria-label="Bewertung der Webseite" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" tabindex="0">
+                    <div class="stars" aria-hidden="true">
+                        <div class="stars_base">★★★★★</div>
+                        <div class="stars_fill" style="width:0%">★★★★★</div>
+                    </div>
+                </div>
+                <div class="rating_notice" id="site-global-rating-notice" aria-live="polite"></div>
+            </div>
+
+            <!-- Right: Global + Personal stats container -->
+            <div class="footer_rightbox">
+                <div id="footer-global" class="footer_block footer_global">
+                    <div class="footer_label" data-i18n="footer.totalVisits">Besuche gesamt</div>
+                    <div class="footer_line"><span id="page-views">0</span></div>
+                </div>
+                <div id="footer-personal" class="footer_block footer_personal" hidden>
+                    <div class="footer_line"><span data-i18n="footer.myVisits">Meine Besuche</span>: <span id="my-visits">0</span></div>
+                    <div class="footer_line"><span data-i18n="footer.myTime">Meine Zeit</span>: <span id="session-timer">00:00:00</span></div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

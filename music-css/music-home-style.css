@@ -1,0 +1,548 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --card-aspect: 1 / 1.618; /* Desktop: vertikal (goldener Schnitt) */
+  /* Aside (left) – horizontaler goldener Schnitt (Breite : Höhe) */
+  --aside-aspect: 1.618 / 1;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --card-aspect: 1 / 1.55;
+    --aside-aspect: 1.55 / 1;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --card-aspect: 1 / 1.45;
+    --aside-aspect: 1.45 / 1;
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --card-aspect: 1 / 1.35;
+    --aside-aspect: 1.35 / 1;
+  }
+}
+/* Header vertikal: Titel oben, Leiste darunter */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-bottom: none;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+}
+
+header h1 {
+  margin: 0;
+  text-align: center;
+  margin: 1rem;
+  font-size:4rem;
+}
+
+/* Zeile mit Navi links/mitte und Settings rechts */
+.header-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* Links: About | Mitte: Home/Log-In | Rechts: Settings */
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+/* Navi in zwei Spalten: links (About), Mitte (Home/Log-In) */
+/* Lässt die ULs direkt an der Grid-Zeile teilnehmen */
+header .main-nav {
+  display: contents;
+}
+
+header .main-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 2rem;
+}
+header .main-nav .left-nav {
+  justify-self: start;
+}
+header .main-nav .center-nav {
+  justify-self: center;
+}
+
+/* Links in der Hauptnavigation ohne Unterstreichung */
+header nav a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Optional: Unterstreichung bei Hover */
+header nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Settings Menu - Position relativ für Dropdown */
+.settings-container {
+  position: relative;
+  /* Settings-Textgröße global für Button + Dropdown */
+  font-size: 1.25rem;
+}
+/* Sicherstellen, dass Kinder die Größe übernehmen */
+.settings-container .settings-button,
+.settings-container .settings-dropdown,
+.settings-container .settings-dropdown label,
+.settings-container .settings-dropdown select {
+  font-size: inherit;
+}
+
+/* Settings Button: Hintergrund und Rahmen entfernen, Accessibility beibehalten */
+.settings-button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+.settings-button:focus {
+  outline: none;
+}
+.settings-button:focus-visible {
+  outline: 2px solid currentColor; /* gut sichtbarer Fokus-Ring für Tastatur-Nutzer */
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Hover-Effekt: Text unterstreichen */
+.settings-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Settings Dropdown - standardmäßig versteckt */
+.settings-dropdown {
+  display: none !important;
+  position: absolute;
+  bottom: 100%; /* direkt über dem Button, kein Hover-Spalt */
+  top: auto;
+  left: auto; /* ausgerichtet wie zuvor (rechtsbündig, da right:0 gesetzt war) */
+  right: 0;
+  z-index: 10; /* über anderen Header-Elementen anzeigen */
+  background-color: transparent;
+  border: none;
+  padding: 1rem;
+  min-width: 200px;
+}
+
+/* Settings Dropdown nur per .active Klasse sichtbar machen (Click-Toggle) */
+.settings-dropdown.active {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem;
+}
+
+/* Dropdown Links stylen */
+.settings-dropdown li {
+  list-style: none;
+  padding: 0.5rem 0;
+}
+
+.settings-dropdown a {
+  text-decoration: none;
+  color: black;
+}
+
+.settings-dropdown a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  padding: 1rem;
+  border-top: none;
+  margin-top: 0; /* keine Lücke über dem Footer – direkt an main angrenzen */
+}
+.app-footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* Links: Meine Bewertung | Mitte: Webseiten-Bewertung | Rechts: Stats */
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+.footer_block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 180px;
+}
+.footer_myRating, .footer_siteRating {
+  display: flex;
+  flex-direction: row; /* Label und Sterne nebeneinander */
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+.footer_myRating { justify-self: start; }
+.footer_siteRating { justify-self: center; }
+.footer_rightbox {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-self: end; /* ganz rechts */
+}
+.footer_label { font-weight: 600; }
+.footer_line { font-size: 0.95rem; }
+.footer_rating { align-self: center; }
+
+/* In der Fußzeile die Sterne nicht auf volle Breite strecken, damit Label + Sterne in einer Zeile bleiben */
+.app-footer .footer_rating.card_rating {
+  width: auto;
+  padding: 0; /* kompakter neben dem Label */
+  justify-content: flex-start; /* Sterne direkt neben dem Label ausrichten */
+}
+
+/* Content area cards grid */
+.content-area {
+  /* Linken Innenabstand entfernen, damit der Bereich direkt an aside.left angrenzt */
+  padding: 0 1rem 0 0;
+}
+/* Ursprüngliches Grid (10 Spalten) bleibt als Referenz hier –
+   für die neue per-Zeile-Anzeige verwenden wir .cards-row/.cards-page */
+/*.cards-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 1rem; }*/
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem; /* angenehmes Innenpolster für Titel/Artist/Player */
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+  /* Höhe dynamisch aus der Breite nach goldenem Schnitt ableiten (Breite : Höhe = φ : 1) */
+  aspect-ratio: var(--card-aspect, 1 / 1.618);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* verteilt Inhalt vertikal */
+  align-items: stretch; /* Inhalte über volle Breite, weniger unnötige Höhenzuwächse */
+  overflow: hidden; /* Inhalt innerhalb des Seitenverhältnisses halten */
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+.card_title {
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-clamp: 2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* max. 2 Zeilen */
+  -webkit-box-orient: vertical;
+}
+.card_meta {
+  opacity: 0.8;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* eine Zeile */
+}
+/* Body der Karte soll volle Kartenbreite einnehmen, damit der Player nicht auf Textbreite schrumpft */
+.card_body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 auto;   /* darf wachsen/schrumpfen */
+  min-height: 0;     /* verhindert, dass Inhalte das Seitenverhältnis sprengen */
+}
+/* Media-Bereich (zwei Bilder oben in der Karte) */
+.card_media {
+  width: 100%;
+  display: block; /* Einzelner Stack statt Grid */
+  padding: 0 0.5rem 0.5rem; /* wie Player links/rechts etwas Luft */
+}
+.media_stack {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* einheitliches Seitenverhältnis */
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.media_stack:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.media_img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.media_img.is-visible {
+  opacity: 1;
+}
+.card_media-link {
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.card_media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9; /* einheitliches Seitenverhältnis */
+  object-fit: cover;     /* zentriert und beschnitten, falls nötig */
+}
+/* Einheitliche Player-Fläche in jeder Card */
+.card_player {
+  width: 100%;
+  padding: 0 0.5rem; /* Abstand links/rechts zu den Kartenrändern */
+  margin-top: auto;  /* Player an das untere Ende des Card-Body schieben */
+}
+.card_player audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 40px; /* einheitliche Bedienleisten-Höhe */
+  min-height: 36px; /* nicht kleiner als die gängigen Controlhöhen */
+}
+/* Rating- und Views-Bereich */
+.card_rating {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0 0.5rem;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+}
+.card_rating.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Footer ratings shrink slightly on very small screens */
+@media (max-width: 640px) {
+  .footer_rating .stars { font-size: 1.5rem; }
+}
+.card_rating .stars {
+  position: relative;
+  display: inline-block;
+  font-size: 1.95rem; /* 50% größer für bessere Ablesbarkeit der Teilwerte */
+  line-height: 1;
+  letter-spacing: 0.2rem; /* Abstand zwischen Sternen für bessere Klickbarkeit */
+}
+.card_rating .stars_base,
+.card_rating .stars_fill {
+  white-space: nowrap;
+}
+.card_rating .stars_base { color: #bbb; }
+.card_rating .stars_fill {
+  color: #f5a623; /* gold */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.card_views {
+  width: 100%;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  padding: 0 0.5rem 0.5rem;
+}
+.rating_notice {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: #b00;
+}
+.fade-in {
+  animation: fadeIn 0.3s ease both;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Theme support via data-theme attribute */
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+}
+[data-theme="dark"] {
+  --bg: #0f1115;
+  --fg: #e7e9ee;
+}
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+/* Body als flexibler Spalten-Container: Main füllt den Raum zwischen Header und Footer */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.card {
+  background: var(--bg);
+  color: var(--fg);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Main Layout - Zwei-Spalten-Layout */
+main {
+  display: flex;
+  flex-direction: row;
+  flex: 1; /* vertikal zwischen Header und Footer strecken */
+  gap: 1.5rem; /* angenehmer Abstand zwischen linker und rechter Spalte */
+}
+
+/* Linke Sidebar - Genre-Auswahl */
+aside.left {
+  border: none;
+  padding: 1rem; /* gewünschter Innenabstand */
+  /* volle verfügbare Höhe von main nutzen, damit Drittel-Positionierung möglich ist */
+  align-self: stretch;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr; /* drei gleich große Zeilen (Drittel) */
+  /* Breite soll sich am Inhalt orientieren */
+  flex: 0 0 auto; /* nicht wachsen, nicht schrumpfen, Basis = Inhalt */
+  width: fit-content; /* Breite nach Inhalt; bei Bedarf anpassbar */
+}
+
+/* Moods-Sektion (ChillOut) im oberen Drittel platzieren und innerhalb des Drittels zentrieren */
+aside.left .ChillOut.genre-section {
+  grid-row: 1;            /* oberes Drittel */
+  align-self: center;      /* vertikal innerhalb des Drittels zentriert */
+  justify-self: center;    /* horizontal zentriert innerhalb der aside.left */
+}
+
+aside.left .genre-section > h2 {
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+/* Geschlossene Genre-Boxen im aside-left: Breite folgt Höhe im goldenen Schnitt (horizontal) */
+aside.left .genre-section:not(.is-open) {
+  /* Höhe bleibt durch Inhalt/min-height bestimmt; Breite ergibt sich aus Aspekt */
+  aspect-ratio: var(--aside-aspect, 1.618 / 1);
+}
+
+aside.left .genre-section > .genre-list {
+  display: none;
+}
+
+aside.left .genre-section.is-open > .genre-list {
+  display: block;
+}
+
+aside.left .genre-section.is-open > h2 {
+  place-items: start;
+  min-height: 0;
+  text-align: left;
+}
+
+aside.left ul {
+  list-style: none;
+}
+
+aside.left li {
+  width: 100%;
+  margin-bottom: 0.5rem; /* Abstand zwischen den Listeneinträgen */
+}
+
+aside.left li label {
+  display: grid;
+  grid-template-columns: 1fr auto; /* Text links, Checkbox rechts */
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  cursor: pointer; /* Zeiger bei Hover über Label */
+}
+
+aside.left li a {
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+aside.left li a:hover {
+  text-decoration: underline;
+}
+/* Rechte Content-Area - Hauptinhalt */
+aside.right {
+  border: none;
+  flex: 5;
+  margin: 3rem
+}
+
+/* Zeilen mit je 5 sichtbaren Karten (umschaltbar auf weitere 5) */
+.cards-row {
+  position: relative;
+  margin-bottom: 0.75rem; /* kleinerer vertikaler Abstand zwischen Reihen, Schatten bleibt sichtbar */
+  /* Buttons komplett außerhalb der Karten mit 0.5rem Abstand: 
+     padding = Button-Offset (0.5rem) + Button-Breite (2.5rem) + Abstand (0.5rem) = 3.5rem */
+  padding-left: 3.5rem;
+  padding-right: 3.5rem;
+  /* min-height entfernt, damit keine künstliche zusätzliche Höhe entsteht */
+}
+.cards-page {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 1rem; /* horizontal angenehmer Abstand */
+  row-gap: 0.5rem; /* vertikal kleiner, Schatten bleibt erkennbar */
+  align-items: stretch; /* Karten füllen die Zellenhöhe */
+  justify-items: stretch; /* Karten füllen die Zellbreite */
+}
+
+.row-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--fg);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.7;
+  z-index: 2; /* Sicherstellen, dass der Button vor den Karten klickbar ist */
+}
+.row-btn:hover {
+  opacity: 1;
+}
+.row-btn.is-disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.row-btn-right {
+  right: 0.5rem;
+}
+.row-btn-left {
+  left: 0.5rem;
+}

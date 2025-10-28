@@ -1,0 +1,246 @@
+{
+  "chillout": [
+    {
+      "title": "All I Need",
+      "artist": "Air",
+      "path": "./assets/moods/chillout/All I Need, Air, co-1.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Porcelain",
+      "artist": "Moby",
+      "path": "./assets/moods/chillout/Porcelain, Moby, co-2.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Teardrop",
+      "artist": "Massive Attack",
+      "path": "./assets/moods/chillout/Teardrop,  Massive Attack, co-3.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Roads",
+      "artist": "Portishead",
+      "path": "./assets/moods/chillout/Roads, Portishead, co-4.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "At The River",
+      "artist": "Groove Armada",
+      "path": "./assets/moods/chillout/At The River, Groove Armada, co-5.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "No Ordinary Morning",
+      "artist": "Chicane, Ambient Mix by Thomas Datt",
+      "path": "./assets/moods/chillout/No Ordinary Morning - Chicane, Ambient Mix by Thomas Datt, co-6.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "American Dream",
+      "artist": "Jakatta",
+      "path": "./assets/moods/chillout/American Dream, Jakatta, co-7.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "No Man No Cry",
+      "artist": "Jimmy Sax",
+      "path": "./assets/moods/chillout/No Man No Cry, Jimmy Sax, co-8.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Warmness",
+      "artist": "Gosha Shermadini",
+      "path": "./assets/moods/chillout/Warmness , Gosha Shermadini, co-9.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "So Sensual",
+      "artist": "Thierry David",
+      "path": "./assets/moods/chillout/So Sensual, Thierry David, co-10.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Waves (Robin Schulz Remix Radio Edit)",
+      "artist": "Mr. Probz",
+      "path": "./assets/moods/chillout/Waves, Mr. Probz, (Robin Schulz Remix Radio Edit), co-11.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Peace of Mind",
+      "artist": "AK & Liam Thomas",
+      "path": "./assets/moods/chillout/Peace of Mind, AK & Liam Thomas, co-12.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "You're So High",
+      "artist": "Eli & Fur",
+      "path": "./assets/moods/chillout/You're So High, Eli & Fur, co-13.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Tales of Forgotten Biomes",
+      "artist": "Electronic Visions",
+      "path": "./assets/moods/chillout/Tales of Forgotten Biomes, Electronic Visions , co-14.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Dancin (KRONO Remix)",
+      "artist": "Aaron Smith",
+      "path": "./assets/moods/chillout/Dancin (KRONO Remix), Aaron Smith, co-15.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Mystique",
+      "artist": "Suleymer",
+      "path": "./assets/moods/chillout/Mystique, Suleymer, co-16.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Monfragüe",
+      "artist": "Stereo Express",
+      "path": "./assets/moods/chillout/Monfragüe, Stereo Express , co-17.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Teardrops (Rules Remix)",
+      "artist": "Womack & Womack",
+      "path": "./assets/moods/chillout/Teardrops, Womack & Womack (Rules Remix), co-17.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Ghostkeeper",
+      "artist": "GIVVEN & Klangkarussell",
+      "path": "Musik-Projekt/music-assets/moods/chillout/Ghostkeeper, GIVVEN & Klangkarussell, co-19.mp3",
+      "genre": "chillout"
+    },
+    {
+      "title": "Wonderful Life",
+      "artist": "Klub Rider & The Cooltrane Quartet",
+      "path": "./assets/moods/chillout/Wonderful Life, Klub Rider & The Cooltrane Quartet, co-20.mp3",
+      "genre": "chillout"
+    }
+  ],
+  "classic": [
+    {
+      "title": "Adagio for Strings",
+      "artist": "Vienna Philharmonic & Gustavo Dudamel - Barber",
+      "path": "./assets/moods/classic/Adagio for Strings, Vienna Philharmonic & Gustavo Dudamel - Barber, cl-1.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Moonlight Sonata",
+      "artist": "Andrea Romano - Beethoven",
+      "path": "./assets/moods/classic/Moonlight Sonata, Andrea Romano - Beethoven, cl-2 .mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Bolero",
+      "artist": "Maurice Ravel",
+      "path": "./assets/moods/classic/Bolero, Maurice Ravel, cl-3.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Canon in D Major",
+      "artist": "Pachelbel",
+      "path": "./assets/moods/classic/Canon in D Major, Pachelbel, cl-4.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Für Elise Bagatelle No. 25 in A Minor",
+      "artist": "Lang Lang – Beethoven",
+      "path": "./assets/moods/classic/Für Elise Bagatelle No. 25 in A Minor, Lang Lang – Beethoven, cl-5 .mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Nocturne op.9 No.2",
+      "artist": "Andrea Romano - Chopin",
+      "path": "./assets/moods/classic/Nocturne op.9 No.2, Andrea Romano - Chopin, cl-6 .mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Cello Suite No. 1 in G Major",
+      "artist": "Charles Curtis - Bach",
+      "path": "./assets/moods/classic/Cello Suite No. 1 in G Major, Charles Curtis - Bach, cl-7 .mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Allegro con brio (5th Symphony)",
+      "artist": "Beethoven",
+      "path": "./assets/moods/classic/Allegro con brio (5th Symphony), Beethoven, cl-8.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Eine Kleine Nachtmusik",
+      "artist": "Mozart",
+      "path": "./assets/moods/classic/Eine Kleine Nachtmusik, Mozart, cl-9.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "The Four Seasons - Summer",
+      "artist": "Antonio Vivaldi",
+      "path": "./assets/moods/classic/The Four Seasons -Summer, Antonio Vivaldi, cl-10.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "The Four Seasons - Winter",
+      "artist": "Antonio Vivaldi",
+      "path": "./assets/moods/classic/The Four Seasons - Winter, Antonio Vivaldi, cl-11 - .mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "The Four Seasons - Spring",
+      "artist": "Antonio Vivaldi",
+      "path": "./assets/moods/classic/The Four Seasons - Spring , Antonio Vivaldi, cl-12.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "The Four Seasons - Autumn",
+      "artist": "Antonio Vivaldi",
+      "path": "./assets/moods/classic/The Four Seasons - Autumn , Antonio Vivaldi, cl-13.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "On the Nature of Daylight",
+      "artist": "Max Richter",
+      "path": "./assets/moods/classic/On the Nature of Daylight, Max Richter, cl-14.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "re:member",
+      "artist": "Ólafur Arnalds",
+      "path": "./assets/moods/classic/re:member, Ólafur Arnalds, cl-15.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Flight from the City – Orphée",
+      "artist": "Jóhann Jóhannsson",
+      "path": "./assets/moods/classic/Flight from the City – Orphée, Jóhann Jóhannsson, cl-16.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "undir",
+      "artist": "Ólafur Arnalds",
+      "path": "./assets/moods/classic/undir, Ólafur Arnalds, cl-17.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Only The Winds",
+      "artist": "Ólafur Arnalds",
+      "path": "./assets/moods/classic/Only The Winds, Ólafur Arnalds, cl-18.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Nuvole Bianche",
+      "artist": "Ludovico Einaudi",
+      "path": "./assets/moods/classic/Nuvole Bianche, Ludovico Einaudi, cl-19.mp3",
+      "genre": "classic"
+    },
+    {
+      "title": "Carmen - Suite No. 1",
+      "artist": "Georges Bizet, Boian Videnoff - Mannheimer Philharmoniker",
+      "path": "./assets/moods/classic/Carmen - Suite No. 1, Georges Bizet, Boian Videnoff - Mannheimer Philharmoniker, cl-20.mp3",
+      "genre": "classic"
+    }
+  ]
+}
