@@ -5,7 +5,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npx http-server -p 5173 -c-1 ."
   },
   "repository": {
     "type": "git",
@@ -17,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/Jiffdahli/project-website-Jimmy/issues"
   },
-  "homepage": "https://github.com/Jiffdahli/project-website-Jimmy#readme"
+  "homepage": "https://github.com/Jiffdahli/project-website-Jimmy#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
 }

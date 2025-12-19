@@ -19,7 +19,7 @@ function updateTextDirection(lang) {
 	// Switch to RTL for Arabic; default to LTR otherwise
 	const rtlLangs = new Set(['ar']);
 	document.documentElement.setAttribute('dir', rtlLangs.has(lang) ? 'rtl' : 'ltr');
-}H
+}
 
 function renderAbout() {
 	const mount = document.getElementById('content');

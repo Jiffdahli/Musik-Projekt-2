@@ -1,9 +1,8 @@
 // music-player.js - genre filter and cards rendering (Musik-Projekt)
 
 export async function loadMusic() {
-  // JSON liegt in Musik-Projekt/music-data
-  // Hinweis: Dateiname ist music-player.json (nicht music-music.json)
-  const res = await fetch('./Musik-Projekt/music-data/music-player.json');
+  // JSON liegt in music-data
+  const res = await fetch('./music-data/music-player.json');
   if (!res.ok) throw new Error('Failed to load music');
   return res.json();
 }
@@ -12,7 +11,7 @@ export async function loadMusic() {
 let IMAGES_INDEX = {};
 async function loadImagesIndex() {
   try {
-    const res = await fetch('./Musik-Projekt/music-data/music-images.json');
+    const res = await fetch('./music-data/music-images.json');
     if (!res.ok) return {};
     const data = await res.json();
     return data && typeof data === 'object' ? data : {};
@@ -25,7 +24,7 @@ async function loadImagesIndex() {
 function mapAudioPath(p) {
   if (!p) return p;
   if (p.startsWith('./assets/')) {
-    return p.replace(/^\.\/assets\//, './Musik-Projekt/music-assets/');
+    return p.replace(/^\.\/assets\//, './music-assets/');
   }
   return p;
 }
@@ -118,7 +117,7 @@ function deriveImageCandidates(song) {
   });
   // Unterstütze mehrere Endungen und Groß-/Kleinschreibung
   const exts = ['avif', 'webp', 'jpg', 'jpeg', 'png', 'AVIF', 'WEBP', 'JPG', 'JPEG', 'PNG'];
-  const dir = `./Musik-Projekt/music-assets/pics/moods-images/${mood}-imgs/`;
+  const dir = `./music-assets/pics/moods-images/${mood}-imgs/`;
   const make = (suffix) => {
     const out = [];
     for (const name of variants) {
@@ -429,27 +428,23 @@ export async function renderSelectedMusic() {
   const selected = getSelectedGenres();
   let items = [];
 
-  if (selected.length === 0) {
-    // If nothing is selected, show all songs in random order.
-    for (const genre in music) {
-      items = items.concat(music[genre]);
-    }
-    const ordered = getOrderedItems('all', items, true);
-    renderAsRows(mount, ordered, { shuffle: false });
-  } else {
-    // If genres are selected, show them grouped and ordered.
-    selected.forEach(genre => {
-      if (music[genre]) {
-        const genreTitle = document.createElement('h2');
-        genreTitle.className = 'genre-title';
-        genreTitle.textContent = genre.charAt(0).toUpperCase() + genre.slice(1);
-        mount.appendChild(genreTitle);
+  const renderGenre = (genre, shuffle = false) => {
+    if (!music[genre]) return;
+    const genreTitle = document.createElement('h2');
+    genreTitle.className = 'genre-title';
+    genreTitle.textContent = genre.charAt(0).toUpperCase() + genre.slice(1);
+    mount.appendChild(genreTitle);
 
-        // Keep per-genre order stable within the session (no shuffle by default)
-        const orderedGenre = getOrderedItems(`genre:${genre}`, music[genre], false);
-        renderAsRows(mount, orderedGenre, { shuffle: false });
-      }
-    });
+    const orderedGenre = getOrderedItems(`genre:${genre}`, music[genre], shuffle);
+    renderAsRows(mount, orderedGenre, { shuffle: false });
+  };
+
+  if (selected.length === 0) {
+    // If nothing is selected, show all genres grouped with headings.
+    Object.keys(music).forEach((genre) => renderGenre(genre, false));
+  } else {
+    // If specific genres are selected, show only those.
+    selected.forEach((genre) => renderGenre(genre, false));
   }
 }
 
